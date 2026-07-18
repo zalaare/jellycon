@@ -675,6 +675,17 @@ def display_homevideos_type(menu_params, view):
     url = sys.argv[0] + "?url=" + quote(path) + "&mode=GET_CONTENT&media_type=homevideos"
     add_menu_directory_item(view_name + translate_string(30268) + get_filtered_items_count_text(), url)
 
+    # Favorite home movies
+    params = {}
+    params.update(base_params)
+    params["Recursive"] = True
+    params["Filters"] = "IsFavorite"
+    params["SortBy"] = "SortName"
+    params["SortOrder"] = "Ascending"
+    path = get_jellyfin_url("/Users/{userid}/Items", params)
+    url = sys.argv[0] + "?url=" + quote(path) + "&mode=GET_CONTENT&media_type=homevideos"
+    add_menu_directory_item(view_name + translate_string(30414), url)
+
     xbmcplugin.endOfDirectory(handle)
 
 
